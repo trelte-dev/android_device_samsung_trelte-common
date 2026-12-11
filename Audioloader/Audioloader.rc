@@ -1,4 +1,4 @@
-service Audioloader /vendor/bin/Audioloader
+service Audioloader /system/bin/Audioloader
     user root
     group audio
     disabled

@@ -28,7 +28,6 @@ LOCAL_SHARED_LIBRARIES := \
 
 LOCAL_MODULE:= Audioloader
 LOCAL_MODULE_TAGS:= optional
-LOCAL_PROPRIETARY_MODULE := true
 LOCAL_INIT_RC := Audioloader.rc
 
 
