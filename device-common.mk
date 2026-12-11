@@ -162,9 +162,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE := true
 
 # IR
-PRODUCT_PACKAGES += \
-    android.hardware.ir@1.0-impl \
-    consumerir.universal5433
+# PRODUCT_PACKAGES += \
+#     android.hardware.ir@1.0-impl \
+#     consumerir.universal5433
 
 # Keylayouts
 PRODUCT_COPY_FILES += \
@@ -252,16 +252,16 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/com.sec.feature.spo2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.sec.feature.spo2.xml
 
 # Trust HAL
-PRODUCT_PACKAGES += \
-    vendor.lineage.trust@1.0-service
+# PRODUCT_PACKAGES += \
+#     vendor.lineage.trust@1.0-service
 
 # Touch
 PRODUCT_PACKAGES += \
     vendor.lineage.touch@1.0-service.samsung
 
 # Power
-PRODUCT_PACKAGES += \
-    android.hardware.power-service.exynos
+# PRODUCT_PACKAGES += \
+#     android.hardware.power-service.exynos
 
 # Ramdisk
 PRODUCT_PACKAGES += \
@@ -311,7 +311,7 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # USB HAL
 PRODUCT_PACKAGES += \
-    android.hardware.usb@1.0-service.basic
+    android.hardware.usb@1.3-service.basic
 
 # Wifi
 PRODUCT_PACKAGES += \
@@ -322,9 +322,7 @@ PRODUCT_PACKAGES += \
     libwpa_client \
     wpa_supplicant \
     wpa_supplicant.conf \
-    wificond \
-    wifilogd \
-    wlutil
+    wificond
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
