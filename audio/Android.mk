@@ -61,6 +61,7 @@ LOCAL_VENDOR_MODULE := true
 
 LOCAL_MODULE_TAGS := optional
 
+LOCAL_HEADER_LIBRARIES += libhardware_headers ril_headers
 include $(BUILD_SHARED_LIBRARY)
 
 endif

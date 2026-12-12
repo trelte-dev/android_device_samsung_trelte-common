@@ -1,5 +1,6 @@
 cc_library_static {
     name: "multihal-universal5433",
+    header_libs: ["libhardware_headers"],
     vendor: true,
     srcs: [
         "multihal.cpp",
