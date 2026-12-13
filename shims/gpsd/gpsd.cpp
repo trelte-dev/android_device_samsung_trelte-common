@@ -47,3 +47,9 @@ namespace android {
       return _ZN7android13SensorManagerD1Ev();
     }
 }
+
+// Android 14 added a deviceId parameter to the SensorManager constructor
+extern "C" void _ZN7android13SensorManagerC1ERKNS_8String16Ei(void *thiz, const void *opPackageName, int deviceId);
+extern "C" void _ZN7android13SensorManagerC1ERKNS_8String16E(void *thiz, const void *opPackageName) {
+    _ZN7android13SensorManagerC1ERKNS_8String16Ei(thiz, opPackageName, 0);
+}
