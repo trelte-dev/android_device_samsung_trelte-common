@@ -69,3 +69,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 
 
+
+# Disable Rescue Party (debug, remove before release)
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.sys.disable_rescue=true
