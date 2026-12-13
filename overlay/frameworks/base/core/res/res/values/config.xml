@@ -62,7 +62,11 @@
     <!-- Screen brightness used to dim the screen while dozing in a very low power state.
          May be less than the minimum allowed brightness setting
          that can be set by the user. -->
-    <integer name="config_screenBrightnessDoze">1</integer>
+    <integer name="config_screenBrightnessDoze">25</integer>
+    <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.1</item>
+
+    <!-- Shift AOD content to protect the AMOLED panel -->
+    <bool name="config_enableBurnInProtection">true</bool>
 
     <!-- Dream of notifications -->
     <string name="config_dozeComponent">com.android.systemui/com.android.systemui.doze.DozeService</string>
