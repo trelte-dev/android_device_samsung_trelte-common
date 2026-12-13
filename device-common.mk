@@ -259,8 +259,11 @@ PRODUCT_PACKAGES += \
     vendor.lineage.touch@1.0-service.samsung
 
 # Power
-# PRODUCT_PACKAGES += \
-#     android.hardware.power-service.exynos
+PRODUCT_PACKAGES += \
+    android.hardware.power-service.lineage-libperfmgr
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
 # Ramdisk
 PRODUCT_PACKAGES += \
@@ -300,7 +303,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/interfaces \
     hardware/google/pixel \
     hardware/samsung \
-    hardware/samsung/aidl/power-libperfmgr
+    hardware/lineage/interfaces/power-libperfmgr
 
 # USB HAL
 PRODUCT_PACKAGES += \

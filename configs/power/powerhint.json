@@ -1,0 +1,19 @@
+{
+  "Nodes": [
+    { "Name": "CPULittleBoost", "Path": "/sys/devices/system/cpu/cpu0/cpufreq/interactive/boost", "Values": ["1", "0"], "DefaultIndex": 1, "ResetOnInit": true },
+    { "Name": "CPUBigBoost", "Path": "/sys/devices/system/cpu/cpu4/cpufreq/interactive/boost", "Values": ["1", "0"], "DefaultIndex": 1, "ResetOnInit": true },
+    { "Name": "HMPBoost", "Path": "/sys/kernel/hmp/boost", "Values": ["1", "0"], "DefaultIndex": 1, "ResetOnInit": true },
+    { "Name": "CPULittleMinFreq", "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq", "Values": ["1300000", "400000"], "DefaultIndex": 1, "ResetOnInit": true },
+    { "Name": "CPUBigMinFreq", "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq", "Values": ["1900000", "1300000", "700000"], "DefaultIndex": 2, "ResetOnInit": true }
+  ],
+  "Actions": [
+    { "PowerHint": "INTERACTION", "Node": "CPULittleBoost", "Duration": 0, "Value": "1" },
+    { "PowerHint": "INTERACTION", "Node": "CPUBigBoost", "Duration": 0, "Value": "1" },
+    { "PowerHint": "INTERACTION", "Node": "HMPBoost", "Duration": 0, "Value": "1" },
+    { "PowerHint": "LAUNCH", "Node": "CPUBigMinFreq", "Duration": 5000, "Value": "1900000" },
+    { "PowerHint": "LAUNCH", "Node": "CPULittleMinFreq", "Duration": 5000, "Value": "1300000" },
+    { "PowerHint": "LAUNCH", "Node": "HMPBoost", "Duration": 5000, "Value": "1" },
+    { "PowerHint": "DISPLAY_INACTIVE", "Node": "CPUBigMinFreq", "Duration": 1000, "Value": "1300000" },
+    { "PowerHint": "DISPLAY_INACTIVE", "Node": "HMPBoost", "Duration": 1000, "Value": "1" }
+  ]
+}
