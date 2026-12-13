@@ -22,6 +22,7 @@
 
 #include <dlfcn.h>
 #include <fcntl.h>
+#include <vector>
 
 #include "bluetooth_address.h"
 #include "h4_protocol.h"
@@ -42,6 +43,35 @@ struct {
   tINT_CMD_CBACK cb;
   uint16_t opcode;
 } internal_command;
+
+// The vendor lib can have more than one command in flight (SCO config and
+// LPM enable are sent right after firmware config), but only the newest one
+// keeps its callback. Remember the vendor-specific opcodes of all of them, so
+// a late reply to an older one is dropped instead of reaching the stack,
+// which aborts if it sees it while waiting for its own HCI_RESET.
+std::vector<uint16_t> pending_internal_opcodes;
+std::mutex pending_internal_mutex;
+
+bool take_pending_opcode(uint16_t opcode) {
+  std::lock_guard<std::mutex> lock(pending_internal_mutex);
+  for (auto it = pending_internal_opcodes.begin();
+       it != pending_internal_opcodes.end(); ++it) {
+    if (*it == opcode) {
+      pending_internal_opcodes.erase(it);
+      return true;
+    }
+  }
+  return false;
+}
+
+bool is_stale_internal_reply(const hidl_vec<uint8_t>& packet) {
+  size_t opcode_offset = HCI_EVENT_PREAMBLE_SIZE + 1;  // Skip num packets.
+  if (packet.size() < opcode_offset + 2 ||
+      packet[0] != HCI_COMMAND_COMPLETE_EVENT)
+    return false;
+  uint16_t opcode = packet[opcode_offset] | (packet[opcode_offset + 1] << 8);
+  return take_pending_opcode(opcode);
+}
 
 // True when LPM is not enabled yet or wake is not asserted.
 bool lpm_wake_deasserted;
@@ -85,6 +115,10 @@ uint8_t transmit_cb(uint16_t opcode, void* buffer, tINT_CMD_CBACK callback) {
         callback);
   internal_command.cb = callback;
   internal_command.opcode = opcode;
+  if ((opcode >> 10) == 0x3F) {  // Vendor-specific (OGF 0x3F) only
+    std::lock_guard<std::mutex> lock(pending_internal_mutex);
+    pending_internal_opcodes.push_back(opcode);
+  }
   uint8_t type = HCI_PACKET_TYPE_COMMAND;
   HC_BT_HDR* bt_hdr = reinterpret_cast<HC_BT_HDR*>(buffer);
   VendorInterface::get()->Send(type, bt_hdr->data, bt_hdr->len);
@@ -188,6 +222,10 @@ bool VendorInterface::Open(InitializeCompleteCallback initialize_complete_cb,
                            PacketReadCallback sco_cb,
                            PacketReadCallback iso_cb) {
   initialize_complete_cb_ = initialize_complete_cb;
+  {
+    std::lock_guard<std::mutex> lock(pending_internal_mutex);
+    pending_internal_opcodes.clear();
+  }
 
   // Initialize vendor interface
 
@@ -370,12 +408,15 @@ void VendorInterface::OnTimeout() {
 void VendorInterface::HandleIncomingEvent(const hidl_vec<uint8_t>& hci_packet) {
   if (internal_command.cb != nullptr &&
       internal_command_event_match(hci_packet)) {
+    take_pending_opcode(internal_command.opcode);
     HC_BT_HDR* bt_hdr = WrapPacketAndCopy(HCI_PACKET_TYPE_EVENT, hci_packet);
 
     // The callbacks can send new commands, so don't zero after calling.
     tINT_CMD_CBACK saved_cb = internal_command.cb;
     internal_command.cb = nullptr;
     saved_cb(bt_hdr);
+  } else if (is_stale_internal_reply(hci_packet)) {
+    ALOGI("%s: dropping late reply to an earlier vendor command", __func__);
   } else {
     event_cb_(hci_packet);
   }
