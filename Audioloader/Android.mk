@@ -25,6 +25,7 @@ LOCAL_SHARED_LIBRARIES := \
     libmedia \
     libaudioclient \
     libmediametrics
+LOCAL_SHARED_LIBRARIES += libutils
 
 LOCAL_MODULE:= Audioloader
 LOCAL_MODULE_TAGS:= optional

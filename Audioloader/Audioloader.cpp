@@ -20,13 +20,13 @@ int main(int argc, char *argv[])
 
 	(void)argc; (void)argv;
 
-	ToneGenerator* pToneGenerator = new ToneGenerator(AUDIO_STREAM_DTMF, 0.01, false);
+	android::sp<ToneGenerator> pToneGenerator = android::sp<ToneGenerator>::make(AUDIO_STREAM_DTMF, 0.01, false);
 
-	if (pToneGenerator != NULL) 
+	if (pToneGenerator.get() != NULL) 
 	{
 
 		pToneGenerator->startTone(ToneGenerator::TONE_DTMF_1, 1);
-		delete pToneGenerator;
+		pToneGenerator.clear();
 
 	}
 
