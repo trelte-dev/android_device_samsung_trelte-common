@@ -158,8 +158,7 @@ PRODUCT_PACKAGES += \
     android.hardware.health@2.1-service
 
 # HIDL
-# Pre-Treble device without a matching FCM level, skip VINTF enforcement
-PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE := false
+PRODUCT_ENFORCE_VINTF_MANIFEST_OVERRIDE := true
 
 # IR
 # PRODUCT_PACKAGES += \
