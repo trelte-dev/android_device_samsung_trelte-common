@@ -591,3 +591,9 @@ on property:sys.boot_completed=1
 
 on property:apexd.status=ready
     mount none /system/etc/swcodec/ld.config.txt /apex/com.android.media.swcodec/etc/ld.config.txt bind
+
+# Proximity: uncovered crosstalk reads ~205 on this unit, above the 130/90 the
+# sensor ends up with, so "far" is never reported. Thresholds are RAM-only (no EFS).
+on property:sys.boot_completed=1
+    write /sys/class/sensors/proximity_sensor/thresh_high 240
+    write /sys/class/sensors/proximity_sensor/thresh_low 225
