@@ -341,3 +341,9 @@ PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl=mali
 # GPU composition, see init.power.rc
 PRODUCT_VENDOR_PROPERTIES += \
     persist.trelte.gpu_composition=1
+
+# Fonts (Google Sans / Google Sans Flex, SIL OFL 1.1)
+PRODUCT_PACKAGES += \
+    GoogleSans-VF.ttf \
+    GoogleSans-Italic-VF.ttf \
+    GoogleSansFlex-VF.ttf
