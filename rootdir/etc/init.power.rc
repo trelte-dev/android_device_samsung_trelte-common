@@ -21,3 +21,12 @@ on boot
     setprop vendor.powerhal.disp.idle_support false
     setprop vendor.powerhal.interaction.max 2000
     setprop vendor.powerhal.init 1
+
+# HWC1 releases overlay buffers a frame late, which halves the UI
+# frame rate. Let SurfaceFlinger compose with the GPU instead.
+# Disable with: setprop persist.trelte.gpu_composition 0 (and reboot)
+on property:sys.boot_completed=1 && property:persist.trelte.gpu_composition=1
+    exec_background - root root -- /system/bin/service call SurfaceFlinger 1008 i32 1
+
+on property:init.svc.surfaceflinger=running && property:sys.boot_completed=1 && property:persist.trelte.gpu_composition=1
+    exec_background - root root -- /system/bin/service call SurfaceFlinger 1008 i32 1

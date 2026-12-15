@@ -1,16 +1,108 @@
 {
   "Nodes": [
-    { "Name": "CPUMinLimit", "Path": "/sys/power/cpufreq_min_limit", "Values": ["1900000", "1400000", "-1"], "DefaultIndex": 2, "ResetOnInit": true },
-    { "Name": "CPULittleBoost", "Path": "/sys/devices/system/cpu/cpu0/cpufreq/interactive/boost", "Values": ["1", "0"], "DefaultIndex": 1, "ResetOnInit": true },
-    { "Name": "HMPBoost", "Path": "/sys/kernel/hmp/boost", "Values": ["1", "0"], "DefaultIndex": 1, "ResetOnInit": true }
+    {
+      "Name": "CPUMinLimit",
+      "Path": "/sys/power/cpufreq_min_limit",
+      "Values": [
+        "1900000",
+        "1400000",
+        "-1"
+      ],
+      "DefaultIndex": 2,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "CPULittleBoost",
+      "Path": "/sys/devices/system/cpu/cpu0/cpufreq/interactive/boost",
+      "Values": [
+        "1",
+        "0"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "HMPBoost",
+      "Path": "/sys/kernel/hmp/boost",
+      "Values": [
+        "1",
+        "0"
+      ],
+      "DefaultIndex": 1,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "GPUMinLock",
+      "Path": "/sys/devices/14ac0000.mali/dvfs_min_lock",
+      "Values": [
+        "600",
+        "500",
+        "0"
+      ],
+      "DefaultIndex": 2,
+      "ResetOnInit": true
+    }
   ],
   "Actions": [
-    { "PowerHint": "INTERACTION", "Node": "CPUMinLimit", "Duration": 0, "Value": "1400000" },
-    { "PowerHint": "INTERACTION", "Node": "CPULittleBoost", "Duration": 0, "Value": "1" },
-    { "PowerHint": "INTERACTION", "Node": "HMPBoost", "Duration": 0, "Value": "1" },
-    { "PowerHint": "LAUNCH", "Node": "CPUMinLimit", "Duration": 5000, "Value": "1900000" },
-    { "PowerHint": "LAUNCH", "Node": "HMPBoost", "Duration": 5000, "Value": "1" },
-    { "PowerHint": "DISPLAY_INACTIVE", "Node": "CPUMinLimit", "Duration": 1000, "Value": "1400000" },
-    { "PowerHint": "DISPLAY_INACTIVE", "Node": "HMPBoost", "Duration": 1000, "Value": "1" }
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "CPUMinLimit",
+      "Duration": 0,
+      "Value": "1400000"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "CPULittleBoost",
+      "Duration": 0,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "HMPBoost",
+      "Duration": 0,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CPUMinLimit",
+      "Duration": 5000,
+      "Value": "1900000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "HMPBoost",
+      "Duration": 5000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "CPUMinLimit",
+      "Duration": 1000,
+      "Value": "1400000"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "HMPBoost",
+      "Duration": 1000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GPUMinLock",
+      "Duration": 0,
+      "Value": "500"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GPUMinLock",
+      "Duration": 5000,
+      "Value": "600"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Node": "GPUMinLock",
+      "Duration": 1000,
+      "Value": "500"
+    }
   ]
 }

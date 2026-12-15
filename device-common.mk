@@ -337,3 +337,7 @@ $(call inherit-product, hardware/samsung_slsi/exynos5433/exynos5433.mk)
 # Vendor
 $(call inherit-product, vendor/samsung/trelte-common/trelte-common-vendor.mk)
 PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl=mali
+
+# GPU composition, see init.power.rc
+PRODUCT_VENDOR_PROPERTIES += \
+    persist.trelte.gpu_composition=1
