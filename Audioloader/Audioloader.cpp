@@ -11,6 +11,8 @@
  *
  */
 
+#include <unistd.h>
+
 #include "media/ToneGenerator.h"
 
 using android::ToneGenerator;
@@ -26,6 +28,11 @@ int main(int argc, char *argv[])
 	{
 
 		pToneGenerator->startTone(ToneGenerator::TONE_DTMF_1, 1);
+		// Let the AudioTrack thread play the tone before tearing it down,
+		// otherwise it locks an already destroyed mutex and aborts.
+		usleep(200 * 1000);
+		pToneGenerator->stopTone();
+		usleep(50 * 1000);
 		pToneGenerator.clear();
 
 	}
