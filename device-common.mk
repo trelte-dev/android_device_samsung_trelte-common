@@ -342,8 +342,9 @@ PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl=mali
 PRODUCT_VENDOR_PROPERTIES += \
     persist.trelte.gpu_composition=1
 
-# Fonts (Google Sans / Google Sans Flex, SIL OFL 1.1)
+# Fonts (Ardent Sans = modified Google Sans, Google Sans Flex; SIL OFL 1.1)
 PRODUCT_PACKAGES += \
-    GoogleSans-VF.ttf \
-    GoogleSans-Italic-VF.ttf \
-    GoogleSansFlex-VF.ttf
+    ArdentSans-VF.ttf \
+    ArdentSans-Italic-VF.ttf \
+    GoogleSansFlex-VF.ttf \
+    ArdentFontsOverlay
