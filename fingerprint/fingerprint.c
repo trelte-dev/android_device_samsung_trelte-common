@@ -26,6 +26,10 @@
 #include <string.h>
 #include <cutils/log.h>
 #include <cutils/sockets.h>
+#include <errno.h>
+#include <stdbool.h>
+#include <sys/time.h>
+#include <unistd.h>
 #include <hardware/hardware.h>
 #include <hardware/fingerprint.h>
 #include <unistd.h>
@@ -38,20 +42,25 @@
 #define SOCKET_NAME_RECEIVE "validityservice_callback"
 
 /******************************************************************************/
-static void checkinit(vcs_fingerprint_device_t* vdev) { //wait for hal connect validity service
-    while(!vdev->init)
-        sleep(1);
+static bool checkinit(vcs_fingerprint_device_t* vdev) { //wait for hal connect validity service
+    // Wait at most 5 seconds, callers like system_server must not block
+    // for long while the validity service is still starting.
+    for (int i = 0; i < 50 && !vdev->init; i++)
+        usleep(100 * 1000);
+    if (!vdev->init)
+        ALOGW("validity service not ready yet");
+    return vdev->init;
 }
 
 static int sendcommand(vcs_fingerprint_device_t* vdev, uint8_t* command, int num) {
     int ret = -1;
-    char answer[255];
+    char answer[255] = {0};
     if (fd_write(vdev->send_fd, command, num) != num) {
         ALOGE("cannot send command to service");
         //close(vdev->send_fd);
         return ret;
     }
-    if (fd_read(vdev->send_fd, answer, 255))
+    if (fd_read(vdev->send_fd, answer, sizeof(answer) - 1) > 0)
         ret = atoi(answer);
     return ret;
 }
@@ -75,6 +84,11 @@ static int initService(vcs_fingerprint_device_t* vdev) {
 
     ret = sendcommand(vdev, command, 1);
     vdev->authenticator_id = getfingermask(vdev);
+
+    // From now on a stuck validity service must not block callers forever
+    struct timeval tv = { .tv_sec = 5, .tv_usec = 0 };
+    setsockopt(vdev->send_fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+
     vdev->init = true;
     return ret;
 }
@@ -215,7 +229,8 @@ static int fingerprint_authenticate(struct fingerprint_device *device,
     int ret = 0;
     ALOGI("auth: op_id=%llu ",operation_id);
 
-    checkinit(vdev);
+    if (!checkinit(vdev))
+        return -EBUSY;
 
     pthread_mutex_lock(&vdev->lock);
 
@@ -241,7 +256,8 @@ static int fingerprint_enroll(struct fingerprint_device *device,
     int idx = 1;
     uint8_t command[3] = {CALL_ENROLL, (uint8_t)vdev->active_gid, 0};
 
-    checkinit(vdev);
+    if (!checkinit(vdev))
+        return -EBUSY;
 
     if (!hat) {
         ALOGW("%s: null auth token", __func__);
@@ -317,7 +333,8 @@ static int fingerprint_cancel(struct fingerprint_device *device) {
     vcs_fingerprint_device_t* vdev = (vcs_fingerprint_device_t*)device;
     int ret = 0;
 
-    checkinit(vdev);
+    if (!checkinit(vdev))
+        return -EBUSY;
 
     pthread_mutex_lock(&vdev->lock);
     vdev->listener.state = STATE_IDLE;
@@ -371,7 +388,8 @@ static int fingerprint_remove(struct fingerprint_device *device,
 
     uint8_t command[3] = {CALL_REMOVE, (uint8_t)vdev->active_gid, 0};
 
-    checkinit(vdev);
+    if (!checkinit(vdev))
+        return -EBUSY;
 
     if (fid == 0) {
         // Delete all fingerprints
