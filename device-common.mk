@@ -348,3 +348,6 @@ PRODUCT_PACKAGES += \
     ArdentSans-Italic-VF.ttf \
     GoogleSansFlex-VF.ttf \
     ArdentFontsOverlay
+
+# ArdentOS
+$(call inherit-product-if-exists, vendor/ardent/config/ardent.mk)
