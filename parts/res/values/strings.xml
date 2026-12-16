@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Ardent Parts</string>
-    <string name="parts_summary">Proximity, display, animations, performance</string>
+    <string name="parts_summary">Style, display, animations, performance</string>
 
     <string name="proximity_title">Proximity sensor</string>
     <string name="proximity_summary">Calibrate the in-call screen sensor</string>
@@ -60,4 +60,20 @@
     <string name="perf_battery_desc">Caps the big cores at 1.3 GHz and the GPU at 420 MHz.</string>
     <string name="perf_balanced_desc">Stock Samsung tuning.</string>
     <string name="perf_performance_desc">Big cores stay online and speed up faster. Uses more battery.</string>
+
+    <string name="style_title">Style</string>
+    <string name="style_summary">Accent color and Quick Settings tiles</string>
+    <string name="accent_title">Accent color</string>
+    <string name="accent_wallpaper">From wallpaper</string>
+    <string name="accent_ember">Ember</string>
+    <string name="accent_amber">Amber</string>
+    <string name="accent_ocean">Ocean</string>
+    <string name="accent_forest">Forest</string>
+    <string name="accent_orchid">Orchid</string>
+    <string name="accent_graphite">Graphite</string>
+    <string name="accent_custom">Custom (set in Wallpaper and style)</string>
+    <string name="qs_shape_title">Quick Settings tiles</string>
+    <string name="qs_shape_default">Rounded (stock)</string>
+    <string name="qs_shape_soft">Soft square</string>
+    <string name="qs_shape_pill">Pill</string>
 </resources>

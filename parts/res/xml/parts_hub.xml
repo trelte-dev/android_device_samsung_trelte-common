@@ -5,6 +5,11 @@
         <intent android:targetPackage="org.ardentos.parts"
             android:targetClass="org.ardentos.parts.ProximityActivity" />
     </Preference>
+    <Preference android:key="style" android:icon="@drawable/ic_parts_style"
+        android:title="@string/style_title" android:summary="@string/style_summary">
+        <intent android:targetPackage="org.ardentos.parts"
+            android:targetClass="org.ardentos.parts.StyleActivity" />
+    </Preference>
     <Preference android:key="display" android:icon="@drawable/ic_parts_graphics"
         android:title="@string/display_title" android:summary="@string/display_summary">
         <intent android:targetPackage="org.ardentos.parts"

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <ListPreference android:key="accent" android:persistent="false"
+        android:title="@string/accent_title" android:dialogTitle="@string/accent_title"
+        android:entries="@array/accent_entries" android:entryValues="@array/accent_values" />
+    <ListPreference android:key="qs_shape" android:persistent="false"
+        android:title="@string/qs_shape_title" android:dialogTitle="@string/qs_shape_title"
+        android:entries="@array/qs_shape_entries" android:entryValues="@array/qs_shape_values" />
+</PreferenceScreen>

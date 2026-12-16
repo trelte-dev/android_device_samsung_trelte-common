@@ -32,6 +32,8 @@
         <activity android:name=".DisplayActivity"
             android:label="@string/display_title" android:exported="false"
             android:configChanges="density|screenSize|smallestScreenSize|screenLayout|orientation" />
+        <activity android:name=".StyleActivity"
+            android:label="@string/style_title" android:exported="false" />
         <activity android:name=".AnimationsActivity"
             android:label="@string/animations_title" android:exported="false" />
         <activity android:name=".PerformanceActivity"

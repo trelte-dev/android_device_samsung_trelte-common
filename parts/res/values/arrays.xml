@@ -30,4 +30,32 @@
         <item>balanced</item>
         <item>performance</item>
     </string-array>
+    <string-array name="accent_entries">
+        <item>@string/accent_ember</item>
+        <item>@string/accent_amber</item>
+        <item>@string/accent_ocean</item>
+        <item>@string/accent_forest</item>
+        <item>@string/accent_orchid</item>
+        <item>@string/accent_graphite</item>
+        <item>@string/accent_wallpaper</item>
+    </string-array>
+    <string-array name="accent_values" translatable="false">
+        <item>ember</item>
+        <item>amber</item>
+        <item>ocean</item>
+        <item>forest</item>
+        <item>orchid</item>
+        <item>graphite</item>
+        <item>wallpaper</item>
+    </string-array>
+    <string-array name="qs_shape_entries">
+        <item>@string/qs_shape_default</item>
+        <item>@string/qs_shape_soft</item>
+        <item>@string/qs_shape_pill</item>
+    </string-array>
+    <string-array name="qs_shape_values" translatable="false">
+        <item>default</item>
+        <item>soft</item>
+        <item>pill</item>
+    </string-array>
 </resources>
