@@ -12,6 +12,7 @@ import android.widget.Toast;
 
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.SwitchPreferenceCompat;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -25,12 +26,14 @@ public class ArdentPartsFragment extends PreferenceFragmentCompat implements Sen
     private static final int STOCK_LO = 90;
     private static final int MAX_BASELINE = 220;
     private static final int SAMPLES = 20;
+    private static final String PROP_GPU = "persist.trelte.gpu_composition";
 
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private Preference mLive, mThresh, mCalibrate;
     private SensorManager mSensorManager;
     private Sensor mProximity;
     private boolean mNear;
+    private SwitchPreferenceCompat mGpu;
 
     private final Runnable mTick = new Runnable() {
         @Override
@@ -58,6 +61,14 @@ public class ArdentPartsFragment extends PreferenceFragmentCompat implements Sen
         });
         mSensorManager = requireContext().getSystemService(SensorManager.class);
         mProximity = mSensorManager.getDefaultSensor(Sensor.TYPE_PROXIMITY);
+
+        mGpu = findPreference("gpu_composition");
+        mGpu.setOnPreferenceChangeListener((p, v) -> {
+            // init.power.rc applies it live through SurfaceFlinger
+            SystemProperties.set(PROP_GPU, ((Boolean) v) ? "1" : "0");
+            return true;
+        });
+        fillAbout();
     }
 
     @Override
@@ -69,6 +80,7 @@ public class ArdentPartsFragment extends PreferenceFragmentCompat implements Sen
         }
         mHandler.post(mTick);
         updateThresholds();
+        mGpu.setChecked(SystemProperties.getBoolean(PROP_GPU, true));
     }
 
     @Override
@@ -144,6 +156,27 @@ public class ArdentPartsFragment extends PreferenceFragmentCompat implements Sen
         SystemProperties.set(PROP_LO, Integer.toString(lo));
         SystemProperties.set(PROP_HI, Integer.toString(hi));
         mHandler.postDelayed(this::updateThresholds, 300);
+    }
+
+    private void fillAbout() {
+        setSummary("about_rom", SystemProperties.get("ro.lineage.display.version",
+                SystemProperties.get("ro.build.display.id")));
+        setSummary("about_android", SystemProperties.get("ro.build.version.release")
+                + " (security patch " + SystemProperties.get("ro.build.version.security_patch") + ")");
+        setSummary("about_kernel", System.getProperty("os.version"));
+        setSummary("about_baseband", SystemProperties.get("gsm.version.baseband"));
+        setSummary("about_bootloader", SystemProperties.get("ro.bootloader"));
+        String mcu = readLine("/sys/class/sensors/ssp_sensor/mcu_rev");
+        setSummary("about_sensorhub", mcu == null ? null : mcu.split(",")[0].trim());
+        setSummary("about_build_date", SystemProperties.get("ro.build.date"));
+    }
+
+    private void setSummary(String key, String value) {
+        Preference p = findPreference(key);
+        if (p != null) {
+            p.setSummary(value == null || value.isEmpty()
+                    ? getString(R.string.prox_unavailable) : value);
+        }
     }
 
     private void toast(String msg) {

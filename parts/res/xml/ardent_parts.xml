@@ -8,4 +8,17 @@
         <Preference android:key="prox_reset" android:title="@string/prox_reset"
             android:summary="@string/prox_reset_summary" />
     </PreferenceCategory>
+    <PreferenceCategory android:title="@string/cat_graphics">
+        <SwitchPreferenceCompat android:key="gpu_composition" android:persistent="false"
+            android:title="@string/gpu_composition" android:summary="@string/gpu_composition_summary" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/cat_about">
+        <Preference android:key="about_rom" android:title="@string/about_rom" android:selectable="false" />
+        <Preference android:key="about_android" android:title="@string/about_android" android:selectable="false" />
+        <Preference android:key="about_kernel" android:title="@string/about_kernel" android:selectable="false" />
+        <Preference android:key="about_baseband" android:title="@string/about_baseband" android:selectable="false" />
+        <Preference android:key="about_bootloader" android:title="@string/about_bootloader" android:selectable="false" />
+        <Preference android:key="about_sensorhub" android:title="@string/about_sensorhub" android:selectable="false" />
+        <Preference android:key="about_build_date" android:title="@string/about_build_date" android:selectable="false" />
+    </PreferenceCategory>
 </PreferenceScreen>

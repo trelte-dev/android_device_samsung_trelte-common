@@ -18,4 +18,15 @@
     <string name="prox_reset_summary">Samsung defaults (130 / 90)</string>
     <string name="prox_reset_done">Stock thresholds restored</string>
     <string name="prox_unavailable">Not available</string>
+    <string name="cat_graphics">Graphics</string>
+    <string name="gpu_composition">GPU composition</string>
+    <string name="gpu_composition_summary">Let the GPU draw the whole screen. Smoother on this device; turn off if you see glitches.</string>
+    <string name="cat_about">About this device</string>
+    <string name="about_rom">ROM</string>
+    <string name="about_android">Android</string>
+    <string name="about_kernel">Kernel</string>
+    <string name="about_baseband">Baseband</string>
+    <string name="about_bootloader">Bootloader</string>
+    <string name="about_sensorhub">Sensor hub firmware</string>
+    <string name="about_build_date">Build date</string>
 </resources>

@@ -24,9 +24,12 @@ on boot
 
 # HWC1 releases overlay buffers a frame late, which halves the UI
 # frame rate. Let SurfaceFlinger compose with the GPU instead.
-# Disable with: setprop persist.trelte.gpu_composition 0 (and reboot)
+# Toggle in Ardent Parts (or setprop persist.trelte.gpu_composition 0/1), applies live
 on property:sys.boot_completed=1 && property:persist.trelte.gpu_composition=1
     exec_background - root root -- /system/bin/service call SurfaceFlinger 1008 i32 1
 
 on property:init.svc.surfaceflinger=running && property:sys.boot_completed=1 && property:persist.trelte.gpu_composition=1
     exec_background - root root -- /system/bin/service call SurfaceFlinger 1008 i32 1
+
+on property:sys.boot_completed=1 && property:persist.trelte.gpu_composition=0
+    exec_background - root root -- /system/bin/service call SurfaceFlinger 1008 i32 0
