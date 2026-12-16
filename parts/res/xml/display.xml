@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <ListPreference android:key="resolution" android:persistent="false"
+        android:title="@string/resolution_title" android:dialogTitle="@string/resolution_title"
+        android:entries="@array/res_entries" android:entryValues="@array/res_values" />
+    <SwitchPreferenceCompat android:key="gpu_composition" android:persistent="false"
+        android:title="@string/gpu_title" android:summary="@string/gpu_summary" />
+    <Preference android:key="res_footer" android:summary="@string/res_footer" android:selectable="false" />
+</PreferenceScreen>

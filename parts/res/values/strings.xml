@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Ardent Parts</string>
-    <string name="parts_summary">Proximity, graphics</string>
+    <string name="parts_summary">Proximity, display, animations, performance</string>
 
     <string name="proximity_title">Proximity sensor</string>
     <string name="proximity_summary">Calibrate the in-call screen sensor</string>
@@ -27,4 +27,37 @@
 
     <string name="gpu_title">Force GPU composition</string>
     <string name="gpu_summary">Compose every layer on the GPU. Turn off to test the hardware composer.</string>
+
+    <string name="display_title">Display</string>
+    <string name="display_summary">Resolution and GPU composition</string>
+    <string name="resolution_title">Resolution</string>
+    <string name="res_max">Max (1440 × 2560)</string>
+    <string name="res_balanced">Balanced (1080 × 1920)</string>
+    <string name="res_confirm_title">Keep this resolution?</string>
+    <string name="res_confirm_msg">Reverting in %1$d s</string>
+    <string name="res_keep">Keep</string>
+    <string name="res_revert">Revert</string>
+    <string name="res_footer">Balanced draws fewer pixels, so it is smoother and easier on the battery. Max is the sharpest.</string>
+
+    <string name="animations_title">Animations</string>
+    <string name="animations_summary">Unlock motion</string>
+    <string name="anim_preset_title">Unlock style</string>
+    <string name="anim_calm">Calm</string>
+    <string name="anim_springy">Springy</string>
+    <string name="anim_snappy">Snappy</string>
+    <string name="anim_custom">Custom</string>
+    <string name="anim_speed_title">Speed</string>
+    <string name="anim_bounce_title">Bounce</string>
+    <string name="anim_cascade_title">Cascade</string>
+    <string name="anim_footer">Lock and unlock to see the change.</string>
+
+    <string name="performance_title">Performance</string>
+    <string name="performance_summary">CPU and GPU profiles</string>
+    <string name="perf_profile_title">Profile</string>
+    <string name="perf_battery">Battery</string>
+    <string name="perf_balanced">Balanced</string>
+    <string name="perf_performance">Performance</string>
+    <string name="perf_battery_desc">Caps the big cores at 1.3 GHz and the GPU at 420 MHz.</string>
+    <string name="perf_balanced_desc">Stock Samsung tuning.</string>
+    <string name="perf_performance_desc">Big cores stay online and speed up faster. Uses more battery.</string>
 </resources>

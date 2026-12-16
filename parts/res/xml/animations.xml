@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <ListPreference android:key="anim_preset" android:persistent="false"
+        android:title="@string/anim_preset_title" android:dialogTitle="@string/anim_preset_title"
+        android:entries="@array/anim_entries" android:entryValues="@array/anim_values" />
+    <SeekBarPreference android:key="anim_speed" android:persistent="false"
+        android:title="@string/anim_speed_title" />
+    <SeekBarPreference android:key="anim_bounce" android:persistent="false"
+        android:title="@string/anim_bounce_title" />
+    <SeekBarPreference android:key="anim_cascade" android:persistent="false"
+        android:title="@string/anim_cascade_title" />
+    <Preference android:key="anim_footer" android:summary="@string/anim_footer" android:selectable="false" />
+</PreferenceScreen>

@@ -5,9 +5,19 @@
         <intent android:targetPackage="org.ardentos.parts"
             android:targetClass="org.ardentos.parts.ProximityActivity" />
     </Preference>
-    <Preference android:key="graphics" android:icon="@drawable/ic_parts_graphics"
-        android:title="@string/graphics_title" android:summary="@string/graphics_summary">
+    <Preference android:key="display" android:icon="@drawable/ic_parts_graphics"
+        android:title="@string/display_title" android:summary="@string/display_summary">
         <intent android:targetPackage="org.ardentos.parts"
-            android:targetClass="org.ardentos.parts.GraphicsActivity" />
+            android:targetClass="org.ardentos.parts.DisplayActivity" />
+    </Preference>
+    <Preference android:key="animations" android:icon="@drawable/ic_parts_animations"
+        android:title="@string/animations_title" android:summary="@string/animations_summary">
+        <intent android:targetPackage="org.ardentos.parts"
+            android:targetClass="org.ardentos.parts.AnimationsActivity" />
+    </Preference>
+    <Preference android:key="performance" android:icon="@drawable/ic_parts_performance"
+        android:title="@string/performance_title" android:summary="@string/performance_summary">
+        <intent android:targetPackage="org.ardentos.parts"
+            android:targetClass="org.ardentos.parts.PerformanceActivity" />
     </Preference>
 </PreferenceScreen>

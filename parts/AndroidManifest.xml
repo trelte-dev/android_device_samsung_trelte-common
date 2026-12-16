@@ -28,7 +28,13 @@
 
         <activity android:name=".ProximityActivity"
             android:label="@string/proximity_title" android:exported="false" />
-        <activity android:name=".GraphicsActivity"
-            android:label="@string/graphics_title" android:exported="false" />
+        <!-- handles the resolution change itself, so the keep/revert dialog survives it -->
+        <activity android:name=".DisplayActivity"
+            android:label="@string/display_title" android:exported="false"
+            android:configChanges="density|screenSize|smallestScreenSize|screenLayout|orientation" />
+        <activity android:name=".AnimationsActivity"
+            android:label="@string/animations_title" android:exported="false" />
+        <activity android:name=".PerformanceActivity"
+            android:label="@string/performance_title" android:exported="false" />
     </application>
 </manifest>

@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
-    <SwitchPreferenceCompat android:key="gpu_composition" android:persistent="false"
-        android:title="@string/gpu_title" android:summary="@string/gpu_summary" />
-</PreferenceScreen>

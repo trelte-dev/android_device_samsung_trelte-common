@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <ListPreference android:key="perf_profile" android:persistent="false"
+        android:title="@string/perf_profile_title" android:dialogTitle="@string/perf_profile_title"
+        android:entries="@array/perf_entries" android:entryValues="@array/perf_values" />
+    <Preference android:key="perf_info" android:selectable="false" />
+</PreferenceScreen>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="res_entries">
+        <item>@string/res_max</item>
+        <item>@string/res_balanced</item>
+    </string-array>
+    <string-array name="res_values" translatable="false">
+        <item>max</item>
+        <item>balanced</item>
+    </string-array>
+    <string-array name="anim_entries">
+        <item>@string/anim_calm</item>
+        <item>@string/anim_springy</item>
+        <item>@string/anim_snappy</item>
+        <item>@string/anim_custom</item>
+    </string-array>
+    <string-array name="anim_values" translatable="false">
+        <item>calm</item>
+        <item>springy</item>
+        <item>snappy</item>
+        <item>custom</item>
+    </string-array>
+    <string-array name="perf_entries">
+        <item>@string/perf_battery</item>
+        <item>@string/perf_balanced</item>
+        <item>@string/perf_performance</item>
+    </string-array>
+    <string-array name="perf_values" translatable="false">
+        <item>battery</item>
+        <item>balanced</item>
+        <item>performance</item>
+    </string-array>
+</resources>
