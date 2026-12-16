@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference android:key="prox_live" android:title="@string/prox_live_title" android:selectable="false" />
+    <Preference android:key="prox_thresh" android:title="@string/prox_thresh_title" android:selectable="false" />
+    <Preference android:key="prox_calibrate" android:title="@string/prox_calibrate_title"
+        android:summary="@string/prox_calibrate_summary" />
+    <Preference android:key="prox_reset" android:title="@string/prox_reset_title"
+        android:summary="@string/prox_reset_summary" />
+    <Preference android:key="prox_footer" android:summary="@string/prox_footer" android:selectable="false" />
+</PreferenceScreen>

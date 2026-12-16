@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+    <Preference android:key="proximity" android:icon="@drawable/ic_parts_proximity"
+        android:title="@string/proximity_title" android:summary="@string/proximity_summary">
+        <intent android:targetPackage="org.ardentos.parts"
+            android:targetClass="org.ardentos.parts.ProximityActivity" />
+    </Preference>
+    <Preference android:key="graphics" android:icon="@drawable/ic_parts_graphics"
+        android:title="@string/graphics_title" android:summary="@string/graphics_summary">
+        <intent android:targetPackage="org.ardentos.parts"
+            android:targetClass="org.ardentos.parts.GraphicsActivity" />
+    </Preference>
+</PreferenceScreen>

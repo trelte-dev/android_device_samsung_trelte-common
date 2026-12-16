@@ -1,32 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Ardent Parts</string>
-    <string name="summary">Device tweaks for your Note 4</string>
-    <string name="cat_proximity">Proximity sensor</string>
-    <string name="prox_live">Live reading</string>
-    <string name="prox_live_summary">%1$d (%2$s)</string>
-    <string name="prox_near">near</string>
-    <string name="prox_far">far</string>
-    <string name="prox_thresh">Thresholds</string>
-    <string name="prox_thresh_summary">Near / far: %1$s</string>
-    <string name="prox_calibrate">Calibrate</string>
-    <string name="prox_calibrate_summary">Keep the sensor uncovered and the glass clean, then tap</string>
-    <string name="prox_calibrating">Measuring…</string>
-    <string name="prox_calibrated">Baseline %1$d. Near above %2$d, far below %3$d.</string>
-    <string name="prox_blocked">Reading %1$d is too high. Remove any case or cover near the earpiece, clean the glass and try again.</string>
-    <string name="prox_reset">Reset to stock</string>
-    <string name="prox_reset_summary">Samsung defaults (130 / 90)</string>
-    <string name="prox_reset_done">Stock thresholds restored</string>
+    <string name="parts_summary">Proximity, graphics</string>
+
+    <string name="proximity_title">Proximity sensor</string>
+    <string name="proximity_summary">Calibrate the in-call screen sensor</string>
+    <string name="graphics_title">Graphics</string>
+    <string name="graphics_summary">GPU composition</string>
+
+    <string name="prox_live_title">Live reading</string>
+    <string name="prox_live_summary">%1$d · %2$s</string>
+    <string name="prox_near">Near</string>
+    <string name="prox_far">Far</string>
     <string name="prox_unavailable">Not available</string>
-    <string name="cat_graphics">Graphics</string>
-    <string name="gpu_composition">GPU composition</string>
-    <string name="gpu_composition_summary">Let the GPU draw the whole screen. Smoother on this device; turn off if you see glitches.</string>
-    <string name="cat_about">About this device</string>
-    <string name="about_rom">ROM</string>
-    <string name="about_android">Android</string>
-    <string name="about_kernel">Kernel</string>
-    <string name="about_baseband">Baseband</string>
-    <string name="about_bootloader">Bootloader</string>
-    <string name="about_sensorhub">Sensor hub firmware</string>
-    <string name="about_build_date">Build date</string>
+    <string name="prox_thresh_title">Thresholds</string>
+    <string name="prox_thresh_summary">High / low: %1$s</string>
+    <string name="prox_calibrate_title">Calibrate</string>
+    <string name="prox_calibrate_summary">Keep the sensor uncovered, then tap</string>
+    <string name="prox_calibrating">Calibrating… keep it uncovered</string>
+    <string name="prox_reset_title">Reset to defaults</string>
+    <string name="prox_reset_summary">Samsung thresholds (130 / 90)</string>
+    <string name="prox_reset_done">Thresholds reset</string>
+    <string name="prox_blocked">Reading %1$d is too high. Something is covering the sensor.</string>
+    <string name="prox_calibrated">Baseline %1$d, thresholds %2$d / %3$d</string>
+    <string name="prox_footer">Saved as a system property and applied at every boot. Nothing is written to EFS.</string>
+
+    <string name="gpu_title">Force GPU composition</string>
+    <string name="gpu_summary">Compose every layer on the GPU. Turn off to test the hardware composer.</string>
 </resources>

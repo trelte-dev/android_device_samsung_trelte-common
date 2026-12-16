@@ -13,31 +13,26 @@ import android.widget.Toast;
 
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
-import androidx.preference.SwitchPreferenceCompat;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
 
-public class ArdentPartsFragment extends PreferenceFragmentCompat implements SensorEventListener {
+public class ProximityFragment extends PreferenceFragmentCompat implements SensorEventListener {
     private static final String RAW = "/sys/class/sensors/proximity_sensor/raw_data";
     private static final String THRESH = "/sys/class/sensors/proximity_sensor/thresh_high";
-    private static final String MCU_REV = "/sys/class/sensors/ssp_sensor/mcu_rev";
     private static final String PROP_HI = "persist.ardent.prox_hi";
     private static final String PROP_LO = "persist.ardent.prox_lo";
-    private static final String PROP_GPU = "persist.trelte.gpu_composition";
     private static final int STOCK_HI = 130;
     private static final int STOCK_LO = 90;
     private static final int MAX_BASELINE = 220;
     private static final int SAMPLES = 20;
 
-    // UI work on the main thread, all sysfs reads on a worker thread:
-    // reads go through the SSP sensor hub and can be slow.
+    // UI on the main thread, sysfs reads on a worker: they go through the SSP hub and are slow
     private final Handler mMain = new Handler(Looper.getMainLooper());
     private HandlerThread mWorkerThread;
     private Handler mWorker;
 
     private Preference mLive, mThresh, mCalibrate;
-    private SwitchPreferenceCompat mGpu;
     private SensorManager mSensorManager;
     private Sensor mProximity;
     private volatile boolean mNear;
@@ -54,7 +49,7 @@ public class ArdentPartsFragment extends PreferenceFragmentCompat implements Sen
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-        setPreferencesFromResource(R.xml.ardent_parts, rootKey);
+        setPreferencesFromResource(R.xml.proximity, rootKey);
         mWorkerThread = new HandlerThread("ArdentPartsIO");
         mWorkerThread.start();
         mWorker = new Handler(mWorkerThread.getLooper());
@@ -66,33 +61,23 @@ public class ArdentPartsFragment extends PreferenceFragmentCompat implements Sen
             calibrate();
             return true;
         });
-        Preference reset = findPreference("prox_reset");
-        reset.setOnPreferenceClickListener(p -> {
+        findPreference("prox_reset").setOnPreferenceClickListener(p -> {
             applyThresholds(STOCK_HI, STOCK_LO);
             toast(getString(R.string.prox_reset_done));
             return true;
         });
 
-        mGpu = findPreference("gpu_composition");
-        mGpu.setOnPreferenceChangeListener((p, v) -> {
-            // init.power.rc applies it live through SurfaceFlinger
-            SystemProperties.set(PROP_GPU, ((Boolean) v) ? "1" : "0");
-            return true;
-        });
-
         mSensorManager = requireContext().getSystemService(SensorManager.class);
         mProximity = mSensorManager.getDefaultSensor(Sensor.TYPE_PROXIMITY);
-        fillAbout();
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        // keep the sensor powered while this screen is open, so raw_data is live
+        // keep the sensor powered while this page is open, so raw_data is live
         if (mProximity != null) {
             mSensorManager.registerListener(this, mProximity, SensorManager.SENSOR_DELAY_NORMAL);
         }
-        mGpu.setChecked(SystemProperties.getBoolean(PROP_GPU, true));
         mWorker.post(mTick);
         updateThresholds();
     }
@@ -116,7 +101,6 @@ public class ArdentPartsFragment extends PreferenceFragmentCompat implements Sen
 
     @Override
     public void onSensorChanged(SensorEvent event) {
-        // no file reads here, the tick picks up the new state
         mNear = event.values[0] < mProximity.getMaximumRange();
     }
 
@@ -183,39 +167,14 @@ public class ArdentPartsFragment extends PreferenceFragmentCompat implements Sen
     }
 
     private void applyThresholds(int hi, int lo) {
-        // init (init.samsung.rc) writes these to the sensor; nothing is stored in EFS
+        // init.samsung.rc writes these to the sensor; nothing is stored in EFS
         SystemProperties.set(PROP_LO, Integer.toString(lo));
         SystemProperties.set(PROP_HI, Integer.toString(hi));
         mMain.postDelayed(this::updateThresholds, 300);
     }
 
-    private void fillAbout() {
-        setSummary("about_rom", SystemProperties.get("ro.lineage.display.version",
-                SystemProperties.get("ro.build.display.id")));
-        setSummary("about_android", SystemProperties.get("ro.build.version.release")
-                + " (security patch " + SystemProperties.get("ro.build.version.security_patch") + ")");
-        setSummary("about_kernel", System.getProperty("os.version"));
-        setSummary("about_baseband", SystemProperties.get("gsm.version.baseband"));
-        setSummary("about_bootloader", SystemProperties.get("ro.bootloader"));
-        setSummary("about_build_date", SystemProperties.get("ro.build.date"));
-        mWorker.post(() -> {
-            final String mcu = readLine(MCU_REV);
-            mMain.post(() -> {
-                if (isAdded()) setSummary("about_sensorhub", mcu == null ? null : mcu.split(",")[0].trim());
-            });
-        });
-    }
-
-    private void setSummary(String key, String value) {
-        Preference p = findPreference(key);
-        if (p != null) {
-            p.setSummary(value == null || value.isEmpty()
-                    ? getString(R.string.prox_unavailable) : value);
-        }
-    }
-
     private void toast(String msg) {
-        Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show();
+        if (isAdded()) Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show();
     }
 
     private static String readLine(String path) {
@@ -230,7 +189,7 @@ public class ArdentPartsFragment extends PreferenceFragmentCompat implements Sen
         String s = readLine(path);
         if (s == null) return -1;
         try {
-            return Integer.parseInt(s.trim().split(",")[0]);
+            return Integer.parseInt(s.trim().split("[,\\s]+")[0]);
         } catch (NumberFormatException e) {
             return -1;
         }

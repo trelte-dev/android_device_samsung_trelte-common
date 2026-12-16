@@ -2,17 +2,19 @@ package org.ardentos.parts;
 
 import android.os.Bundle;
 
-import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
+import androidx.fragment.app.Fragment;
+import androidx.preference.PreferenceFragmentCompat;
 
-public class ArdentPartsActivity extends CollapsingToolbarBaseActivity {
+public class ArdentPartsActivity extends BasePartsActivity {
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction()
-                    .replace(com.android.settingslib.collapsingtoolbar.R.id.content_frame,
-                            new ArdentPartsFragment())
-                    .commit();
+    protected Fragment createFragment() {
+        return new HubFragment();
+    }
+
+    public static class HubFragment extends PreferenceFragmentCompat {
+        @Override
+        public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+            setPreferencesFromResource(R.xml.parts_hub, rootKey);
         }
     }
 }
