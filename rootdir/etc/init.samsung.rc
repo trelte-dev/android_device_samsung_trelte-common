@@ -592,8 +592,10 @@ on property:sys.boot_completed=1
 on property:apexd.status=ready
     mount none /system/etc/swcodec/ld.config.txt /apex/com.android.media.swcodec/etc/ld.config.txt bind
 
-# Proximity: uncovered crosstalk reads ~205 on this unit, above the 130/90 the
-# sensor ends up with, so "far" is never reported. Thresholds are RAM-only (no EFS).
-on property:sys.boot_completed=1
-    write /sys/class/sensors/proximity_sensor/thresh_high 240
-    write /sys/class/sensors/proximity_sensor/thresh_low 225
+# Proximity thresholds from the Ardent Parts calibration (RAM only, never EFS).
+# Unset = Samsung defaults from the device tree (130 / 90).
+on property:sys.boot_completed=1 && property:persist.ardent.prox_lo=*
+    write /sys/class/sensors/proximity_sensor/thresh_low ${persist.ardent.prox_lo}
+
+on property:sys.boot_completed=1 && property:persist.ardent.prox_hi=*
+    write /sys/class/sensors/proximity_sensor/thresh_high ${persist.ardent.prox_hi}

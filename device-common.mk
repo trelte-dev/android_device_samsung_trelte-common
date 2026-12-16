@@ -351,3 +351,7 @@ PRODUCT_PACKAGES += \
 
 # ArdentOS
 $(call inherit-product-if-exists, vendor/ardent/config/ardent.mk)
+
+# Ardent Parts
+PRODUCT_PACKAGES += \
+    ArdentParts
