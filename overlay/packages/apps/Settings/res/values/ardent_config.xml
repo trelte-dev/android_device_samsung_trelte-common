@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="config_ardent_device_name" translatable="false">Galaxy Note 4</string>
+    <string name="config_ardent_soc" translatable="false">Exynos 5433</string>
+    <string name="config_ardent_soc_detail" translatable="false">8 cores · 1.9 GHz</string>
+    <string name="config_ardent_battery" translatable="false">3220 mAh</string>
+    <string name="config_ardent_battery_detail" translatable="false">Removable</string>
+</resources>
